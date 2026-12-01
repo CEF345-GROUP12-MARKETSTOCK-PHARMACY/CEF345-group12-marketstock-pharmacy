@@ -1,0 +1,97 @@
+@base = http://localhost:3000/api
+@token = paste-token-from-login-here
+
+### Log in as owner
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "phone": "670000000",
+  "password": "demo-owner"
+}
+
+### Successful cash sale
+POST {{base}}/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "paymentMethod": "cash",
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 2
+    }
+  ]
+}
+
+### Successful mobile money sale
+POST {{base}}/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "paymentMethod": "mobile_money",
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 1
+    }
+  ]
+}
+
+### Successful credit sale (requires an existing customer ID)
+POST {{base}}/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "customerId": 1,
+  "paymentMethod": "credit",
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 1
+    }
+  ]
+}
+
+### Insufficient stock (expected HTTP 409)
+POST {{base}}/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "paymentMethod": "cash",
+  "items": [
+    {
+      "productId": 2,
+      "quantity": 999
+    }
+  ]
+}
+
+### Invalid product (expected HTTP 404)
+POST {{base}}/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "paymentMethod": "cash",
+  "items": [
+    {
+      "productId": 999,
+      "quantity": 1
+    }
+  ]
+}
+
+### Invalid input (expected HTTP 400)
+POST {{base}}/sales
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "paymentMethod": "cash",
+  "items": []
+}
