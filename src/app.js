@@ -14,7 +14,7 @@ const { authenticate } = require("./middleware/auth");
 function createApp(db) {
   const app = express();
   app.use(express.json());
-  app.use(express.static("public"));
+  app.use(express.static(require("node:path").join(__dirname, "../public")));
   app.use("/api", authenticate());
 
   app.use("/api/auth", authRoutes(db));
