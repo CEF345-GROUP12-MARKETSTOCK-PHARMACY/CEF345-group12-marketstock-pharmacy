@@ -2,6 +2,11 @@ const { saleRepository } = require("./repositories/saleRepository");
 const { saleService } = require("./services/saleService");
 const { saleController } = require("./controllers/saleController");
 const { saleRoutes } = require("./routes/sales");
+const { customerRepository } = require("./repositories/customerRepository");
+const { customerService } = require("./services/customerService");
+const { customerController } = require("./controllers/customerController");
+const { customerRoutes } = require("./routes/customers");
+
 const express = require("express");
 const { AppError } = require("./errors");
 const { productRepository } = require("./repositories/productRepository");
@@ -23,6 +28,12 @@ function createApp(db) {
   const sales = saleController(saleService(saleRepository(db)));
 
   app.use("/api/sales", saleRoutes(sales));
+
+  const customers = customerController(
+    customerService(customerRepository(db))
+  );
+  app.use("/api/customers", customerRoutes(customers));
+
   // Every thrown error ends up here. Express needs all four parameters.
   // eslint-disable-next-line no-unused-vars
   app.use((err, req, res, next) => {
