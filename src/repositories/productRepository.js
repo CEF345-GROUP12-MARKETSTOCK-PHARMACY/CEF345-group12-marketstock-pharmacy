@@ -42,7 +42,11 @@ function productRepository(db) {
     db.prepare("UPDATE products SET quantity = quantity - ? WHERE id = ?").run(quantity, id);
   }
 
-  return { findAll, findById, insert, update, decreaseStock };
+  function increaseStock(id, quantity) {
+    db.prepare("UPDATE products SET quantity = quantity + ? WHERE id = ?").run(quantity, id);
+  }
+
+  return { findAll, findById, insert, update, decreaseStock, increaseStock };
 }
 
 module.exports = { productRepository };
