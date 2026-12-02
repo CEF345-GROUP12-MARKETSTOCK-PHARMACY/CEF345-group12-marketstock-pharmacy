@@ -1,0 +1,10 @@
+@base = http://localhost:3000/api
+@token = paste-token-from-login-here
+
+### Get all customers
+GET {{base}}/customers
+Authorization: Bearer {{token}}
+
+### Get customers who still owe money
+GET {{base}}/customers?owing=true
+Authorization: Bearer {{token}}
