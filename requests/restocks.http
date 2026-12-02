@@ -1,0 +1,44 @@
+@base = http://localhost:3000/api
+@token = paste-token-from-login-here
+
+### Log in as owner
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "phone": "670000000", "password": "demo-owner" }
+
+### Create a restock successfully
+POST {{base}}/restocks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "productId": 2,
+  "quantity": 50,
+  "unitCost": 600,
+  "supplier": "Pharmacie Centrale"
+}
+
+### Failure: quantity is not a positive whole number
+POST {{base}}/restocks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "productId": 2,
+  "quantity": 0,
+  "unitCost": 600,
+  "supplier": "Pharmacie Centrale"
+}
+
+### Failure: product does not exist (expect 404)
+POST {{base}}/restocks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "productId": 999999,
+  "quantity": 10,
+  "unitCost": 600,
+  "supplier": "Unknown Supplier"
+}

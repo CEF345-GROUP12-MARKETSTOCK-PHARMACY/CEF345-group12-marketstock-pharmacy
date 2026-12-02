@@ -16,6 +16,11 @@ const { customerService } = require("./services/customerService");
 const { customerController } = require("./controllers/customerController");
 const { customerRoutes } = require("./routes/customers");
 
+const { restockRepository } = require("./repositories/restockRepository");
+const { restockService } = require("./services/restockService");
+const { restockController } = require("./controllers/restockController");
+const { restockRoutes } = require("./routes/restocks");
+
 const { authRoutes } = require("./routes/auth");
 const { authenticate } = require("./middleware/auth");
 
@@ -28,7 +33,8 @@ function createApp(db) {
 
   app.use("/api/auth", authRoutes(db));
 
-  const products = productController(productService(productRepository(db)));
+  const productRepo = productRepository(db);
+  const products = productController(productService(productRepo));
   app.use("/api/products", productRoutes(products));
 
   const sales = saleController(saleService(saleRepository(db)));
@@ -36,6 +42,11 @@ function createApp(db) {
 
   const customers = customerController(customerService(customerRepository(db)));
   app.use("/api/customers", customerRoutes(customers));
+
+  const restocks = restockController(
+    restockService(restockRepository(db, productRepo)),
+  );
+  app.use("/api/restocks", restockRoutes(restocks));
 
   // Every thrown error ends up here. Express needs all four parameters.
   // eslint-disable-next-line no-unused-vars
