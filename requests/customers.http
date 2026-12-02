@@ -1,5 +1,11 @@
 @base = http://localhost:3000/api
 @token = paste-token-from-login-here
+## log in as owner
+POST {{base}}/auth/login
+Content-Type = application/json
+
+{"phone" : Bearer {{token}}}
+
 
 ### Get all customers
 GET {{base}}/customers
